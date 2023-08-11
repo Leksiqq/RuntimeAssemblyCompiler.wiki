@@ -19,7 +19,7 @@
             Sdk = "Microsoft.NET.Sdk.Web",
             TargetFramework = "net6.0-windows7.0",
         });
-        File.WriteAllText(Path.Combine(config.SourceDirectory, "Configure.cs"), @"
+        File.WriteAllText(Path.Combine(config.ProjectDir, "Configure.cs"), @"
 using System.Reflection;
 
 public static class Configure
@@ -42,7 +42,7 @@ public static class Configure
 
 }
 ");
-        File.WriteAllText(Path.Combine(config.SourceDirectory, "Hello.txt"), @"
+        File.WriteAllText(Path.Combine(config.ProjectDir, "Hello.txt"), @"
 Hello World!
 ");
         config.AddContent("Hello.txt");
@@ -66,12 +66,36 @@ FullName = $"{(string.IsNullOrEmpty(Namespace) ? string.Empty : $"{Namespace}.")
 - `public string? TargetFramework { get; }` - значение свойства проекта `TargetFramework`. Если не задано при создании, имеет значение `$"net{Environment.Version.Major}.{Environment.Version.Minor}"`.
 - `public OutputType OutputType { get; }` - значение свойства проекта `OutputType`. Если не задано при создании, имеет значение `Library`.
 - `public bool GeneratePackage { get; }` - указывает, создавать ли пакет NuGet во время компиляции. В случае `true` создаётся пакет с именем `FullName` и версией `1.0.0`: `$"{FullName}.1.0.0.nupkg"`. Если не задано при создании, имеет значение `false`.
-- `public string? SourceDirectory { get; }` - 
-- `public string? OutputDirectory { get; }` - 
-- `public Encoding LogEncoding { get; }` - 
+- `public string ProjectDir { get; }` - Папка, содержащая файл проекта. В эту папку записываются исходные файлы:
+````
+        using Project server = Project.Create(new ProjectOptions
+        {
+            Name = "Server",
+            Sdk = "Microsoft.NET.Sdk.Web",
+            TargetFramework = "net6.0-windows7.0",
+        });
+        File.WriteAllText(Path.Combine(server.ProjectDir!, "Server.cs"), @"
+using Net.Leksi.RACWebApp.Common;
+
+public class Server: IServer
+{
+    public void Run()
+    {
+        var builder = WebApplication.CreateBuilder();
+        var app = builder.Build();
+        Configure.Application(app);
+        app.Run();
+    }
+}
+"
+        );
+
+````
+- `public string ProjectFile { get; }` - 
+- `public string OutDir { get; }` - 
 - `public string? LibraryFile { get; }` - 
 - `public string? ExeFile { get; }` - 
-- `public string ProjectFile { get; }` - 
+- `public Encoding LogEncoding { get; }` - 
 - `public bool IsTemporary { get; }` - 
 - `public string Configuration { get; set; }` - 
 - `public static bool IsUnitTesting { get; set; }` - 
