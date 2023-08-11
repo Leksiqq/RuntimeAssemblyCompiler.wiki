@@ -24,4 +24,3 @@
 
 
 **Раньше:** ([Demo:WebApp](Demo-WebApp)) **Начало:**([Обзор](Обзор))
-![Снимок экрана 2023-08-11 222633](https://github.com/Leksiqq/RuntimeAssemblyCompiler/assets/103742789/7ca3d0b7-c655-4842-9555-dfa9d55eab28)
