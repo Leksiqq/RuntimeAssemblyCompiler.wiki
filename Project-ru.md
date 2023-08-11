@@ -59,10 +59,7 @@ Hello World!
 - `public string Sdk { get; }` - значение атрибута `Sdk`. Если не задано при создании, имеет значение `Microsoft.NET.Sdk`.
 - `public string Name { get; }` - часть полного имени файла проекта и результирующей сборки.
 - `public string Namespace { get; }` - часть полного имени файла проекта и результирующей сборки.
-- `public string FullName { get; }` - полное имя файла проекта и результирующей сборки, образованное по принципу:
-````
-FullName = $"{(string.IsNullOrEmpty(Namespace) ? string.Empty : $"{Namespace}.")}{Name}"
-````
+- `public string FullName { get; }` - полное имя файла проекта и результирующей сборки.
 - `public string? TargetFramework { get; }` - значение свойства проекта `TargetFramework`. Если не задано при создании, имеет значение `$"net{Environment.Version.Major}.{Environment.Version.Minor}"`.
 - `public OutputType OutputType { get; }` - значение свойства проекта `OutputType`. Если не задано при создании, имеет значение `Library`.
 - `public bool GeneratePackage { get; }` - указывает, создавать ли пакет NuGet во время компиляции. В случае `true` создаётся пакет с именем `FullName` и версией `1.0.0`: `$"{FullName}.1.0.0.nupkg"`. Если не задано при создании, имеет значение `false`.
