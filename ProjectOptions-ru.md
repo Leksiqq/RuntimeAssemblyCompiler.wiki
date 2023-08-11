@@ -16,4 +16,4 @@
 - `public OutputType OutputType { get; set; }` - значение свойства проекта OutputType. Если не задано, создаётся проект Library.
 - `public bool GeneratePackage { get; set; }` - указывает, создавать ли пакет NuGet во время компиляции. В случае true создаётся пакет с именем `FullName` и версией `1.0.0`: $"{FullName}.1.0.0.nupkg". По умолчанию имеет значение `false`.
 
-**Раньше:** ([Project](Project-ru)) **Начало:**([Обзор](Обзор)) **Дальше:**([OutputType](OutputType-ru))
+**Раньше:** ([Project](Project-ru)) **Начало:** ([Обзор](Обзор)) **Дальше:** ([OutputType](OutputType-ru))
