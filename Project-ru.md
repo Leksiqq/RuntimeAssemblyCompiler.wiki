@@ -49,7 +49,7 @@ Hello World!
 ...
 ````
 то есть `Path.Combine(Path.GetDirectoryName(Assembly.GetAssembly(typeof(Configure)).Location), "Hello.txt")`, а не `"Hello.txt"` 
-- `public void Compile()` - Компилирует проект. Отдельная компиляция проектов, добавленных с помощью `AddProject(...)` не нужна, так эти зависимости учитываются при компиляции. "Физически" это обёртка для вызова `dotnet build ...`. 
+- `public void Compile()` - компилирует проект. Отдельная компиляция проектов, добавленных с помощью `AddProject(...)` не нужна, так эти зависимости учитываются при компиляции. "Физически" это обёртка для вызова `dotnet build ...`. 
 - `public string? GetLibraryFile(Project project)` - после завершения `Compile()` возвращает абсолютный путь к сборке, проект которой бал ранее добавлен вызовом `AddProject(Project project)`.
 - `public string? GetLibraryFile(string path)` - после завершения `Compile()` возвращает абсолютный путь к сборке, проект которой бал ранее добавлен вызовом `AddProject(string path)`.
 - `public void Dispose()` - реализует соответствующий метод интерфейса `System.IDisposable`. Помечает временные папки готовыми к удалению, но само удаление происходит в следующий раз, так как загружены сборки и их файлы не удалить.
@@ -90,13 +90,13 @@ public class Server: IServer
 "
         );
 ````
-- `public string? LibraryFile { get; }` - 
-- `public string? ExeFile { get; }` - 
+- `public string Configuration { get; set; }` - значение конфигурации `"Debug"` или `"Release"`. По умолчанию имеет значение `"Release"`.
+- `public string? LibraryFile { get; }` - после компиляции принимает значение пути к dll-файлу сборки. 
+- `public string? ExeFile { get; }` - после компиляции принимает значение пути к exe-файлу сборки, если `OutputType` равен `Exe` или `WinExe`.
+- `public bool IsVerbose { get; set; }` - 
 - `public Encoding LogEncoding { get; }` - 
 - `public bool IsTemporary { get; }` - 
-- `public string Configuration { get; set; }` - 
 - `public static bool IsUnitTesting { get; set; }` - 
-- `public bool IsVerbose { get; set; }` - 
 
 
 **Начало:** ([Обзор](Обзор)) **Дальше:** ([ProjectOptions](ProjectOptions-ru))
