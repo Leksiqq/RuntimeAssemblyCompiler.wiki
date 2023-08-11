@@ -54,4 +54,32 @@ Hello World!
 - `public string? GetLibraryFile(string path)` - после завершения `Compile()` возвращает абсолютный путь к сборке, проект которой бал ранее добавлен вызовом `AddProject(string path)`.
 - `public void Dispose()` - реализует соответствующий метод интерфейса `System.IDisposable`. Помечает временные папки готовыми к удалению, но само удаление происходит в следующий раз, так как загружены сборки и их файлы не удалить.
 
+### Свойства
+
+- `public string Sdk { get; }` - значение атрибута `Sdk`.
+````
+<Project Sdk="Microsoft.NET.Sdk">
+...
+````
+- `public string Name { get; }` - часть полного имени файла проекта и результирующей сборки.
+- `public string Namespace { get; }` - часть полного имени файла проекта и результирующей сборки.
+- `public string FullName { get; }` - полное имя файла проекта и результирующей сборки, образованное по принципу:
+````
+FullName = $"{(string.IsNullOrEmpty(Namespace) ? string.Empty : $"{Namespace}.")}{Name}"
+````
+- `public string? TargetFramework { get; }` - 
+- `public OutputType OutputType { get; }` - 
+- `public string? SourceDirectory { get; }` - 
+- `public string? OutputDirectory { get; }` - 
+- `public Encoding LogEncoding { get; }` - 
+- `public string? LibraryFile { get; }` - 
+- `public string? ExeFile { get; }` - 
+- `public string ProjectFile { get; }` - 
+- `public bool GeneratePackage { get; }` - 
+- `public bool IsTemporary { get; }` - 
+- `public string Configuration { get; set; }` - 
+- `public static bool IsUnitTesting { get; set; }` - 
+- `public bool IsVerbose { get; set; }` - 
+
+
 **Начало:** ([Обзор](Обзор)) **Дальше:** ([ProjectOptions](ProjectOptions-ru))
