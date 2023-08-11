@@ -93,8 +93,8 @@ public class Server: IServer
 - `public string Configuration { get; set; }` - значение конфигурации `"Debug"` или `"Release"`. По умолчанию имеет значение `"Release"`.
 - `public string? LibraryFile { get; }` - после компиляции принимает значение пути к dll-файлу сборки. 
 - `public string? ExeFile { get; }` - после компиляции принимает значение пути к exe-файлу сборки, если `OutputType` равен `Exe` или `WinExe`.
-- `public bool IsVerbose { get; set; }` - 
-- `public Encoding LogEncoding { get; }` - 
+- `public bool IsVerbose { get; set; }` - в случае значения `true` указывает, что вывод `dotnet build ...` выводится на консоль.
+- `public Encoding LogEncoding { get; }` - в случае значения `true` свойства `IsVerbose` позволяет добиться читаемых символов, выводимых на консоль. По умолчанию `Encoding.UTF8`.
 - `public bool IsTemporary { get; }` - 
 - `public static bool IsUnitTesting { get; set; }` - 
 
