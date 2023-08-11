@@ -89,7 +89,6 @@ public class Server: IServer
 }
 "
         );
-
 ````
 - `public string ProjectFile { get; }` - 
 - `public string OutDir { get; }` - 
