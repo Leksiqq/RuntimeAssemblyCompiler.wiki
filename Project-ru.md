@@ -7,7 +7,7 @@
 - `public static Project Create(ProjectOptions options)` - создаёт экземпляр класса `Project` с неизменяемыми в дальнейшем свойствами, значения которых переданы в свойствах параметра `options`.
 - `public void AddProject(Project project)` - добавляет ссылку на другой проект `project`, создаваемый или изменяемый во время исполнения.
 - `public void AddProject(string path)` - добавляет ссылку на другой проект, не изменяемый во время исполнения. Параметр `path` указывает на файл `.csproj`.
-- `public void AddPackage(string name, string version, string? source = null)` - добавляет ссылку на NuGet-пакет с именем `name`, версией `version` и с возможным указанием имточника `source`.
+- `public void AddPackage(string name, string version, string? source = null)` - добавляет ссылку на NuGet-пакет с именем `name`, версией `version` и с возможным указанием источника `source`.
 - `public void AddPackage(Project project)` - добавляет ссылку на NuGet-пакет, создаваемый во время исполнения другим проектом `project`.
 - `public void AddContent(string path)` - добавляет ссылку на файл, копируемый при компиляции в выходную папку.
 **Важно:** при обращении к такому файлу нужно использовать абсолютный путь! Например:
@@ -56,26 +56,22 @@ Hello World!
 
 ### Свойства
 
-- `public string Sdk { get; }` - значение атрибута `Sdk`.
-````
-<Project Sdk="Microsoft.NET.Sdk">
-...
-````
+- `public string Sdk { get; }` - значение атрибута `Sdk`. Если не задано при создании, имеет значение `Microsoft.NET.Sdk`.
 - `public string Name { get; }` - часть полного имени файла проекта и результирующей сборки.
 - `public string Namespace { get; }` - часть полного имени файла проекта и результирующей сборки.
 - `public string FullName { get; }` - полное имя файла проекта и результирующей сборки, образованное по принципу:
 ````
 FullName = $"{(string.IsNullOrEmpty(Namespace) ? string.Empty : $"{Namespace}.")}{Name}"
 ````
-- `public string? TargetFramework { get; }` - 
-- `public OutputType OutputType { get; }` - 
+- `public string? TargetFramework { get; }` - значение свойства проекта `TargetFramework`. Если не задано при создании, имеет значение `$"net{Environment.Version.Major}.{Environment.Version.Minor}"`.
+- `public OutputType OutputType { get; }` - значение свойства проекта `OutputType`. Если не задано при создании, имеет значение `Library`.
+- `public bool GeneratePackage { get; }` - указывает, создавать ли пакет NuGet во время компиляции. В случае `true` создаётся пакет с именем `FullName` и версией `1.0.0`: `$"{FullName}.1.0.0.nupkg"`. Если не задано при создании, имеет значение `false`.
 - `public string? SourceDirectory { get; }` - 
 - `public string? OutputDirectory { get; }` - 
 - `public Encoding LogEncoding { get; }` - 
 - `public string? LibraryFile { get; }` - 
 - `public string? ExeFile { get; }` - 
 - `public string ProjectFile { get; }` - 
-- `public bool GeneratePackage { get; }` - 
 - `public bool IsTemporary { get; }` - 
 - `public string Configuration { get; set; }` - 
 - `public static bool IsUnitTesting { get; set; }` - 
