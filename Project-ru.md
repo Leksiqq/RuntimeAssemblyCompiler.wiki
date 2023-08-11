@@ -90,8 +90,6 @@ public class Server: IServer
 "
         );
 ````
-- `public string ProjectFile { get; }` - 
-- `public string OutDir { get; }` - 
 - `public string? LibraryFile { get; }` - 
 - `public string? ExeFile { get; }` - 
 - `public Encoding LogEncoding { get; }` - 
