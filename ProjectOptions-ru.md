@@ -4,11 +4,14 @@
 
 ### Свойства
 
-- `public string Name { get; set; }`
-- `public string Namespace { get; set; }`
-- `public string FullName { get; set; }`
-- `public string? Sdk { get; set; }`
-- `public string? TargetFramework { get; set; }`
-- `public string? ProjectDir { get; set; }`
-- `public OutputType OutputType { get; set; }`
-- `public bool GeneratePackage { get; set; }`
+- `public string? Name { get; set; }` - часть полного имени файла проекта и результирующей сборки.
+- `public string? Namespace { get; set; }` - часть полного имени файла проекта и результирующей сборки.
+- `public string? FullName { get; set; }`- полное имя файла проекта и результирующей сборки.
+   + Задаётся либо `FullName`, либо `Name` и `Namespace` (`Namespace` при этом может отсуствовать). 
+- `public string? Sdk { get; set; }` - значение атрибута Sdk. Если не задано, создаётся проект `Microsoft.NET.Sdk`.
+- `public string? TargetFramework { get; set; }` - значение свойства проекта TargetFramework. Если не задано, создаётся проект для `$"net{Environment.Version.Major}.{Environment.Version.Minor}"`.
+- `public string? ProjectDir { get; set; }` - Папка, содержащая файл проекта. Если задано, то может содержать исходные файлы, в противном случае проект создаётся как временный, и все исходные файлы нужно в него копировать или создавать, а после завершения работы приложения они будут удалены.
+- `public OutputType OutputType { get; set; }` - значение свойства проекта OutputType. Если не задано, создаётся проект Library.
+- `public bool GeneratePackage { get; set; }` - указывает, создавать ли пакет NuGet во время компиляции. В случае true создаётся пакет с именем `FullName` и версией `1.0.0`: $"{FullName}.1.0.0.nupkg". По умолчанию имеет значение `false`.
+
+**Раньше:** ([Project](Project-ru)) **Начало:**([Обзор](Обзор)) **Дальше:**([OutputType](OutputType-ru))
