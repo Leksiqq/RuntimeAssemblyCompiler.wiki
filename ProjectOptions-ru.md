@@ -7,7 +7,9 @@
 - `public string? Name { get; set; }` - часть полного имени файла проекта и результирующей сборки.
 - `public string? Namespace { get; set; }` - часть полного имени файла проекта и результирующей сборки.
 - `public string? FullName { get; set; }`- полное имя файла проекта и результирующей сборки.
-   + Задаётся либо `FullName`, либо `Name` и `Namespace` (`Namespace` при этом может отсуствовать). 
+   
+   Задаётся либо `FullName`, либо `Name` и `Namespace` (`Namespace` при этом может отсуствовать). 
+
 - `public string? Sdk { get; set; }` - значение атрибута Sdk. Если не задано, создаётся проект `Microsoft.NET.Sdk`.
 - `public string? TargetFramework { get; set; }` - значение свойства проекта TargetFramework. Если не задано, создаётся проект для `$"net{Environment.Version.Major}.{Environment.Version.Minor}"`.
 - `public string? ProjectDir { get; set; }` - Папка, содержащая файл проекта. Если задано, то может содержать исходные файлы, в противном случае проект создаётся как временный, и все исходные файлы нужно в него копировать или создавать, а после завершения работы приложения они будут удалены.
