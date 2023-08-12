@@ -1,0 +1,21 @@
+**Attention!** _This article, as well as this announcement, are automatically translated from Russian_.
+
+# ProjectOptions class
+
+A set of properties to create a project.
+
+### Properties
+
+- `public string? name {get; set; }` - part of the full name of the project file and the resulting assembly.
+- `public string? namespace {get; set; }` - part of the full name of the project file and the resulting assembly.
+- `public string? FullName {get; set; }` is the full name of the project file and the resulting assembly.
+   
+    Either `FullName` or `Name` and `Namespace` is specified (`Namespace` may be omitted).
+
+- `public string? SDK { get; set; }` - Sdk attribute value. If not set, the `Microsoft.NET.Sdk` project is created.
+- `public string? TargetFramework {get; set; }` is the value of the TargetFramework project property. If not set, a project is created for `$"net{Environment.Version.Major}.{Environment.Version.Minor}"`.
+- `public string? ProjectDir {get; set; }` - Folder containing the project file. If set, it can contain source files, otherwise the project is created as a temporary one, and all source files must be copied or created into it, and they will be deleted after the application ends.
+- `public OutputType OutputType { get; set; }` - the value of the project's OutputType property. If not set, the Library project is created.
+- `public bool GeneratePackage { get; set; }` - specifies whether to create the NuGet package at compile time. If true, a package is created with the name `FullName` and version `1.0.0`: $"{FullName}.1.0.0.nupkg". The default value is `false`.
+
+**Before:** ([Project](Project-en)) **Start:** ([Overview](Overview)) **Next:** ([OutputType](OutputType-en))
