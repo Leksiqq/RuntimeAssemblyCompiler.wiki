@@ -4,6 +4,8 @@
 
 The sources are [here](../tree/master/Demo/RACWebApp).
 
+You need to run the `Starter` project.
+
 The application demonstrates the creation of two temporary projects at runtime: "Server" and "Config". A reference to "Config" is added to "Server". Also in the "Server" is added a reference to the NuGet package `Net.Leksi.RACWebApp.Common`, which is located in the repository. A text file "Hello.txt" is added to the "Config" project. The "Server" project is compiled and its `Run()` method is called, which starts the web application.
 
 The application is a console application, and the "Server" project has the property `IsVerbose = true`, so the messages of the `dotnet` application are displayed:
