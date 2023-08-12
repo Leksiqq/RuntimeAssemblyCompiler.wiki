@@ -1,3 +1,5 @@
+**Attention!** _This article, as well as this announcement, are automatically translated from Russian_.
+
 The **Net.Leksi.RuntimeAssemblyCompiler** library allows you to compile and load assemblies while your application is running. This may be useful for testing.
 
 All classes are contained in the `Net.Leksi.RuntimeAssemblyCompiler` namespace.
