@@ -4,7 +4,7 @@ The **Net.Leksi.RuntimeAssemblyCompiler** library allows you to compile and load
 
 All classes are contained in the `Net.Leksi.RuntimeAssemblyCompiler` namespace.
 
-[Project](Project-ru) - the main class that does all the work of configuring and compiling projects.
+[Project](Project-en) - the main class that does all the work of configuring and compiling projects.
 
 [ProjectOptions](ProjectOptions-en) - sets the project configuration.
 
