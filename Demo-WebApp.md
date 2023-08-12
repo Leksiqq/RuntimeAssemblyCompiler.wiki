@@ -14,6 +14,6 @@ And the browser displays the result of the request:
 
 ![2023-08-11_21-35-48](https://github.com/Leksiqq/RuntimeAssemblyCompiler/assets/103742789/d9c9b5ac-d775-47c6-a908-1cdd5622dde3)
 
-
+**Important**: Compile the Common project first!
 
 **Before:** ([OutputType](OutputType-en)) **Start:** ([Overview](Overview)) **Next:** ([Demo:UnitTesting](Demo-UnitTesting))
