@@ -12,6 +12,8 @@
 
 ![2023-08-11_21-35-48](https://github.com/Leksiqq/RuntimeAssemblyCompiler/assets/103742789/d9c9b5ac-d775-47c6-a908-1cdd5622dde3)
 
+**Важно**: первым следует скомпилировать проект Common!
+
 
 
 **Раньше:** ([OutputType](OutputType-ru)) **Начало:** ([Обзор](Обзор)) **Дальше:** ([Демо:UnitTesting](Демо-UnitTesting))
