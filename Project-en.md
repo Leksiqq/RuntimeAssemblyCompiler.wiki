@@ -51,6 +51,28 @@ hello world!
 ...
 ````
 i.e. `Path.Combine(Path.GetDirectoryName(Assembly.GetAssembly(typeof(Configure)).Location), "Hello.txt")` rather than `"Hello.txt"`
+- `public void Define(string symbol)` - defines a symbol for conditional compilation.
+- `public void Undef(string symbol)` - removes symbol for conditional compilation.
+````
+         File.WriteAllText(Path.Combine(config.ProjectDir, "Configure.cs"), @"
+using System.Reflection;
+
+public static class Configure
+{
+     public static void Application(WebApplication app)
+     {
+#if Defined
+         Console.WriteLine(""Defined"");
+#endif
+...
+     }
+
+}
+");
+...
+     config.Define("Defined");
+...
+````
 - `public void Compile()` - compiles the project. Separate compilation of projects added with `AddProject(...)` is not needed, as these dependencies are taken into account when compiling. "Physically" this is a wrapper for calling `dotnet build ...`.
 - `public string? GetLibraryFile(Project project)` - upon completion of `Compile()` returns the absolute path to the assembly whose project was previously added by calling `AddProject(Project project)`.
 - `public string? GetLibraryFile(string path)` - after `Compile()` completes, returns the absolute path to the assembly whose project was previously added by calling `AddProject(string path)`.
