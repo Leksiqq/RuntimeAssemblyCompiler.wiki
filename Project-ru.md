@@ -49,6 +49,28 @@ Hello World!
 ...
 ````
 то есть `Path.Combine(Path.GetDirectoryName(Assembly.GetAssembly(typeof(Configure)).Location), "Hello.txt")`, а не `"Hello.txt"` 
+- `public void Define(string symbol)` - определяет символ для условной компиляции.
+- `public void Undef(string symbol)` - удаляет символ для условной компиляции.
+````
+        File.WriteAllText(Path.Combine(config.ProjectDir, "Configure.cs"), @"
+using System.Reflection;
+
+public static class Configure
+{
+    public static void Application(WebApplication app)
+    {
+#if Defined
+        Console.WriteLine(""Defined"");
+#endif
+...
+    }
+
+}
+");
+...
+    config.Define("Defined");
+...
+````
 - `public void Compile()` - компилирует проект. Отдельная компиляция проектов, добавленных с помощью `AddProject(...)` не нужна, так эти зависимости учитываются при компиляции. "Физически" это обёртка для вызова `dotnet build ...`. 
 - `public string? GetLibraryFile(Project project)` - после завершения `Compile()` возвращает абсолютный путь к сборке, проект которой бал ранее добавлен вызовом `AddProject(Project project)`.
 - `public string? GetLibraryFile(string path)` - после завершения `Compile()` возвращает абсолютный путь к сборке, проект которой бал ранее добавлен вызовом `AddProject(string path)`.
