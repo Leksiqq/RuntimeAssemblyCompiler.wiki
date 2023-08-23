@@ -87,7 +87,7 @@ public static class Configure
 - `public string? TargetFramework {get; }` - value of the `TargetFramework` project property. If not set at creation, the value is `$"net{Environment.Version.Major}.{Environment.Version.Minor}"`.
 - `public OutputType OutputType { get; }` - value of the `OutputType` project property. If not set at creation, the value is `Library`.
 - `public bool GeneratePackage { get; }` - specifies whether to create the NuGet package at compile time. If `true`, a package is created with name `FullName` and version `1.0.0`: `$"{FullName}.1.0.0.nupkg"`. If not given at creation, it is `false`.
-- `public string ProjectDir { get; }` - Folder containing the project file. Source files are written to this folder:
+- `public string ProjectDir { get; }` - folder containing the project file. Source files are written to this folder:
 ````
          using Project server = Project.Create(new ProjectOptions
          {
