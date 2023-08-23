@@ -121,7 +121,11 @@ public class Server: IServer
      + temporary projects are placed in a different folder than when set to `false`,
      + all old temporary projects are cleared unconditionally when creating the first project after running the test application,
      + cleaning of all old temporary projects is done in the same thread.
-
+- `public string AdditionalDotnetOptions { get; set; }` - allows you to specify additional options `dotnet.exe build ...`.
+- `public string NoWarn { get; set; }` - allows via ';' list the numbers of compiler warnings to be ignored during compilation.
+- `public bool ThrowAtBuildWarnings { get; set; }` - indicates that if there are compiler warnings other than those listed in the `NoWarn` property, an exception should be thrown.
+- `public string LastBuildLog { get;}` - the content of the output of the last call to `dotnet.exe build ...`.
+- `public string PathToDotnetExe { get; }` - specifies the location of the `dotnet.exe` file. Required only if the `PATH` environment variable is not present.
 **Important**: The `TargetFramework`, `Configuration`, `IsVerbose` and `LogEncoding` properties override the corresponding properties of included projects specified with the `Project` class when compiled!
 
 **Start:** ([Overview](Overview)) **Next:** ([ProjectOptions](ProjectOptions-en))
