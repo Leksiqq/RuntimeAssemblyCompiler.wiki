@@ -85,7 +85,7 @@ public static class Configure
 - `public string? TargetFramework { get; }` - значение свойства проекта `TargetFramework`. Если не задано при создании, имеет значение `$"net{Environment.Version.Major}.{Environment.Version.Minor}"`.
 - `public OutputType OutputType { get; }` - значение свойства проекта `OutputType`. Если не задано при создании, имеет значение `Library`.
 - `public bool GeneratePackage { get; }` - указывает, создавать ли пакет NuGet во время компиляции. В случае `true` создаётся пакет с именем `FullName` и версией `1.0.0`: `$"{FullName}.1.0.0.nupkg"`. Если не задано при создании, имеет значение `false`.
-- `public string ProjectDir { get; }` - Папка, содержащая файл проекта. В эту папку записываются исходные файлы:
+- `public string ProjectDir { get; }` - папка, содержащая файл проекта. В эту папку записываются исходные файлы:
 ````
         using Project server = Project.Create(new ProjectOptions
         {
