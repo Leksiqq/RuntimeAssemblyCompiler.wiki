@@ -111,7 +111,7 @@ public class Server: IServer
 "
          );
 ````
-- `public string Configuration { get; set; }` - `"Debug"` configuration value or`"Release"`. The default value is `"Release"`.
+- `public string Configuration { get; set; }` - configuration. The default value is `"RAC"`.
 - `public string? LibraryFile {get; }` - after compilation takes the value of the path to the assembly dll-file.
 - `public string? ExeFile {get; }` - after compilation it takes the value of the path to the assembly exe-file if `OutputType` is equal to `Exe` or `WinExe`.
 - `public bool IsVerbose { get; set; }` - if set to `true`, specifies that the output of `dotnet build ...` is printed to the console.
