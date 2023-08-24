@@ -124,6 +124,7 @@ public class Server: IServer
 - `public bool ThrowAtBuildWarnings { get; set; }` - указывает, что при наличии предупреждений компилятора, кроме перечисленных в свойстве `NoWarn`, следует выбрасывать исключение.
 - `public string LastBuildLog { get;}` - содержимое вывода последнего вызова `dotnet.exe build ...`.
 - `public string PathToDotnetExe { get; }` - указывает расположение файла `dotnet.exe`. Требуется только в случае отсутствия в переменной среды `PATH`.
+- `public string BuildOutputLang { get; }` - указывает язык вывода `dotnet.exe build ...`.
 
 **Важно**: Свойства `TargetFramework`, `Configuration`, `IsVerbose` и `LogEncoding` при компиляции переписывают соответствующие свойства включённых проектов, заданных с помощью класса `Project`!
 
