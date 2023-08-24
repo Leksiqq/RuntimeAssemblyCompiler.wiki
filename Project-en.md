@@ -126,6 +126,8 @@ public class Server: IServer
 - `public bool ThrowAtBuildWarnings { get; set; }` - indicates that if there are compiler warnings other than those listed in the `NoWarn` property, an exception should be thrown.
 - `public string LastBuildLog { get;}` - the content of the output of the last call to `dotnet.exe build ...`.
 - `public string PathToDotnetExe { get; }` - specifies the location of the `dotnet.exe` file. Required only if the `PATH` environment variable is not present.
+- `public string BuildOutputLang { get; }` - specifies the output language of `dotnet.exe build ...`.
+
 **Important**: The `TargetFramework`, `Configuration`, `IsVerbose` and `LogEncoding` properties override the corresponding properties of included projects specified with the `Project` class when compiled!
 
 **Start:** ([Overview](Overview)) **Next:** ([ProjectOptions](ProjectOptions-en))
