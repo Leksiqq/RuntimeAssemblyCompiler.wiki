@@ -19,5 +19,6 @@ A set of properties to create a project.
 - `public bool? GeneratePackage { get; set; }` - specifies whether to create the NuGet package at compile time. If true, a package is created with the name `FullName` and version `1.0.0`: $"{FullName}.1.0.0.nupkg". The default value is `false`.
 - `public string? PathToDotnetExe { get; set; }` - location of the `dotnet.exe` file. Required only if not present in the `PATH` environment variable.
 - `public string? BuildOutputLang { get; set; }` - specifies the output language of `dotnet.exe build ...`. Specified by either a two-character language code or a locale code ([two-character language code]-[two-character country code]). The default is the current Windows locale.
+- `public string? Configuration {get; set; }` - configuration value (for example, `"Debug"` or `"Release"`). The default value is `"RAC"`.
 
 **Before:** ([Project](Project-en)) **Start:** ([Overview](Overview)) **Next:** ([OutputType](OutputType-en))
