@@ -18,4 +18,6 @@ A set of properties to create a project.
 - `public OutputType OutputType { get; set; }` - the value of the project's OutputType property. If not set, the Library project is created.
 - `public bool GeneratePackage { get; set; }` - specifies whether to create the NuGet package at compile time. If true, a package is created with the name `FullName` and version `1.0.0`: $"{FullName}.1.0.0.nupkg". The default value is `false`.
 - `public string? PathToDotnetExe { get; set; }` - location of the `dotnet.exe` file. Required only if not present in the `PATH` environment variable.
+- `public string BuildOutputLang { get; set; }` - specifies the output language of `dotnet.exe build ...`. The default is the current Windows language.
+
 **Before:** ([Project](Project-en)) **Start:** ([Overview](Overview)) **Next:** ([OutputType](OutputType-en))
