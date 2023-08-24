@@ -15,8 +15,8 @@ A set of properties to create a project.
 - `public string? SDK { get; set; }` - Sdk attribute value. If not set, the `Microsoft.NET.Sdk` project is created.
 - `public string? TargetFramework {get; set; }` is the value of the TargetFramework project property. If not set, a project is created for `$"net{Environment.Version.Major}.{Environment.Version.Minor}"`.
 - `public string? ProjectDir {get; set; }` - folder containing the project file. If set, it can contain source files, otherwise the project is created as a temporary one, and all source files must be copied or created into it, and they will be deleted after the application ends.
-- `public OutputType OutputType { get; set; }` - the value of the project's OutputType property. If not set, the Library project is created.
-- `public bool GeneratePackage { get; set; }` - specifies whether to create the NuGet package at compile time. If true, a package is created with the name `FullName` and version `1.0.0`: $"{FullName}.1.0.0.nupkg". The default value is `false`.
+- `public OutputType? OutputType { get; set; }` - the value of the project's OutputType property. If not set, the Library project is created.
+- `public bool? GeneratePackage { get; set; }` - specifies whether to create the NuGet package at compile time. If true, a package is created with the name `FullName` and version `1.0.0`: $"{FullName}.1.0.0.nupkg". The default value is `false`.
 - `public string? PathToDotnetExe { get; set; }` - location of the `dotnet.exe` file. Required only if not present in the `PATH` environment variable.
 - `public string BuildOutputLang { get; set; }` - specifies the output language of `dotnet.exe build ...`. Specified by either a two-character language code or a locale code ([two-character language code]-[two-character country code]). The default is the current Windows locale.
 
