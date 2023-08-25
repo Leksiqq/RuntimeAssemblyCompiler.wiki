@@ -128,6 +128,8 @@ public class Server: IServer
 - `public string LastBuildLog { get;}` - the content of the output of the last call to `dotnet.exe build ...`.
 - `public string PathToDotnetExe { get; }` - specifies the location of the `dotnet.exe` file. Required only if the `PATH` environment variable is not present.
 - `public string BuildOutputLang { get; }` - specifies the output language of `dotnet.exe build ...`.
+- `public string ProjectPath { get; }` - contains the value of the full path to the project file. The file itself may not yet exist or may not be up to date.
+- `public Action<Project>? onProjectFileGenerated { get; set; }` - a delegate property that is called after the project file is generated. Only the property of the project for which the `Compile` method is called is called, but for all projects included by the `AddProject(Porject)` method that are an argument.
 
 **Important**: The `TargetFramework`, `Configuration`, `IsVerbose` and `LogEncoding` properties override the corresponding properties of included projects specified with the `Project` class when compiled!
 
