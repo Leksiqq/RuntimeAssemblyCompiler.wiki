@@ -25,5 +25,6 @@ A set of properties to create a project.
 - `public bool? IsVerbose { get; set; }` - if set to `true`, specifies that the output of `dotnet build ...` is printed to the console.
 - `public Encoding? LogEncoding {get; set; }` - if set to `true`, the `IsVerbose` property allows you to achieve readable characters displayed on the console. The default is `Encoding.UTF8`.
 - `public bool? ThrowAtBuildWarnings { get; set; }` - indicates that if there are compiler warnings other than those listed in the `NoWarn` property, an exception should be thrown.
+- `public Action<Project>? onProjectFileGenerated { get; set; }` - a delegate property that is called after the project file is generated. Only the property of the project for which the `Compile` method is called is called, but for all projects included by the `AddProject(Porject)` method that are an argument.
 
 **Before:** ([Project](Project-en)) **Start:** ([Overview](Overview)) **Next:** ([OutputType](OutputType-en))
