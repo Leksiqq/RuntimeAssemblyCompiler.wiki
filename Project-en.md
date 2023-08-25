@@ -76,6 +76,7 @@ public static class Configure
 - `public void Compile()` - compiles the project. Separate compilation of projects added with `AddProject(...)` is not needed, as these dependencies are taken into account when compiling. "Physically" this is a wrapper for calling `dotnet build ...`.
 - `public string? GetLibraryFile(Project project)` - upon completion of `Compile()` returns the absolute path to the assembly whose project was previously added by calling `AddProject(Project project)`.
 - `public string? GetLibraryFile(string path)` - after `Compile()` returns the absolute path to the assembly whose project was previously added by calling `AddProject(string path)`, or to an assembly from any associated project by name (with or without extension).
+- `public string? GetPackageFile(Project project)` - after `Compile()` completes, returns the absolute path to the nuget package file if the project was marked as being packaged.
 - `public void Dispose()` - implements the corresponding method of the `System.IDisposable` interface. Marks temporary folders ready for deletion, but the deletion itself occurs the next time, since assemblies are loaded and their files cannot be deleted.
 
 ### Properties
