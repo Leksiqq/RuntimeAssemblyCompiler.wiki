@@ -18,6 +18,11 @@
 - `public string? PathToDotnetExe { get; set; }` - расположение файла `dotnet.exe`.  Требуется указывать только в случае отсутствия в переменной среды `PATH`.
 - `public string? BuildOutputLang { get; set; }` - указывает язык вывода `dotnet.exe build ...`. Задаётся либо двухсимвольным кодом языка, либо кодом локали ([двухсимвольный код языка]-[двухсимвольный код страны]). По умолчанию используется текущая локаль Windows.
 - `public string? Configuration { get; set; }` - значение конфигурации (например, `"Debug"` или `"Release"`). По умолчанию имеет значение `"RAC"`.
+- `public string? AdditionalDotnetOptions { get; set; }` -  позволяет указывать дополнительные опции `dotnet.exe build ...`.
+- `public string? NoWarn { get; set; }` - позволяет через ';' перечислить номера предупреждений компилятора, которые нужно проигнорировать при компиляции.
+- `public bool? IsVerbose { get; set; }` - в случае значения `true` указывает, что вывод `dotnet build ...` выводится на консоль.
+- `public Encoding? LogEncoding { get; set; }` - в случае значения `true` свойства `IsVerbose` позволяет добиться читаемых символов, выводимых на консоль. По умолчанию `Encoding.UTF8`.
+- `public bool? ThrowAtBuildWarnings { get; set; }` - указывает, что при наличии предупреждений компилятора, кроме перечисленных в свойстве `NoWarn`, следует выбрасывать исключение.
 
 
 **Раньше:** ([Project](Project-ru)) **Начало:** ([Обзор](Обзор)) **Дальше:** ([OutputType](OutputType-ru))
