@@ -20,5 +20,10 @@ A set of properties to create a project.
 - `public string? PathToDotnetExe { get; set; }` - location of the `dotnet.exe` file. Required only if not present in the `PATH` environment variable.
 - `public string? BuildOutputLang { get; set; }` - specifies the output language of `dotnet.exe build ...`. Specified by either a two-character language code or a locale code ([two-character language code]-[two-character country code]). The default is the current Windows locale.
 - `public string? Configuration {get; set; }` - configuration value (for example, `"Debug"` or `"Release"`). The default value is `"RAC"`.
+- `public string? AdditionalDotnetOptions { get; set; }` - allows you to specify additional options `dotnet.exe build ...`.
+- `public string? NoWarn {get; set; }` - allows via ';' list the numbers of compiler warnings to be ignored during compilation.
+- `public bool? IsVerbose { get; set; }` - if set to `true`, specifies that the output of `dotnet build ...` is printed to the console.
+- `public Encoding? LogEncoding {get; set; }` - if set to `true`, the `IsVerbose` property allows you to achieve readable characters displayed on the console. The default is `Encoding.UTF8`.
+- `public bool? ThrowAtBuildWarnings { get; set; }` - indicates that if there are compiler warnings other than those listed in the `NoWarn` property, an exception should be thrown.
 
 **Before:** ([Project](Project-en)) **Start:** ([Overview](Overview)) **Next:** ([OutputType](OutputType-en))
