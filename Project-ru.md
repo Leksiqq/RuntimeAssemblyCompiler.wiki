@@ -126,6 +126,8 @@ public class Server: IServer
 - `public string LastBuildLog { get;}` - содержимое вывода последнего вызова `dotnet.exe build ...`.
 - `public string PathToDotnetExe { get; }` - указывает расположение файла `dotnet.exe`. Требуется только в случае отсутствия в переменной среды `PATH`.
 - `public string BuildOutputLang { get; }` - указывает язык вывода `dotnet.exe build ...`.
+- `public string ProjectPath { get; }` - содержит значение полного пути к файлу проекта. Сам файл может ещё не существовать или не быть актуальным. 
+- `public Action<Project>? OnProjectFileGenerated { get; set; }` - свойство-делегат который вызывается после генерации файла проекта. Вызывается только свойство проекта, для которого вызван метод `Compile`, но для всех включенных методом `AddProject(Porject)` проектов, которые являются аргументом.
 
 **Важно**: Свойства `TargetFramework`, `Configuration`, `IsVerbose` и `LogEncoding` при компиляции переписывают соответствующие свойства включённых проектов, заданных с помощью класса `Project`!
 
