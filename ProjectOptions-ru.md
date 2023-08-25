@@ -23,6 +23,7 @@
 - `public bool? IsVerbose { get; set; }` - в случае значения `true` указывает, что вывод `dotnet build ...` выводится на консоль.
 - `public Encoding? LogEncoding { get; set; }` - в случае значения `true` свойства `IsVerbose` позволяет добиться читаемых символов, выводимых на консоль. По умолчанию `Encoding.UTF8`.
 - `public bool? ThrowAtBuildWarnings { get; set; }` - указывает, что при наличии предупреждений компилятора, кроме перечисленных в свойстве `NoWarn`, следует выбрасывать исключение.
+- `public Action<Project>? OnProjectFileGenerated { get; set; }` - свойство-делегат который вызывается после генерации файла проекта. Вызывается только свойство проекта, для которого вызван метод `Compile`, но для всех включенных методом `AddProject(Porject)` проектов, которые являются аргументом.
 
 
 **Раньше:** ([Project](Project-ru)) **Начало:** ([Обзор](Обзор)) **Дальше:** ([OutputType](OutputType-ru))
