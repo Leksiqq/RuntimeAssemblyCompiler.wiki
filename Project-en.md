@@ -11,6 +11,7 @@ The main class that does all the work of configuring and compiling projects. Imp
 - `public void AddProject(string path)` - adds a link to another project that is not changed at runtime. The `path` parameter points to the `.csproj` file.
 - `public void AddPackage(string name, string version, string? source = null)` - adds a reference to a NuGet package with the name `name`, version `version` and possibly specifying the source `source`.
 - `public void AddPackage(Project project)` - adds a reference to a NuGet package created at runtime by another `project` project. By the time `Compile()` is called, the package to be added must already have been created, that is, `project.Compile()` must already have been called.
+- `public void AddReference(string path)` - adds a reference to the library (.dll, .exe).
 - `public void AddContent(string path)` - adds a link to a file copied during compilation to the output folder.
 **Important:** when accessing such a file, you must use an absolute path! For example:
 ````
