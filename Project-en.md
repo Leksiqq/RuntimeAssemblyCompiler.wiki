@@ -73,6 +73,12 @@ public static class Configure
      config.Define("Defined");
 ...
 ````
+- `public bool ContainsReference(string path)` - checks whether the link was previously added by the corresponding `Add...()` method.
+- `public bool ContainsContent(string path)` - checks whether the link was previously added by the corresponding `Add...()` method.
+- `public bool ContainsProject(string path)` - checks whether the link was previously added by the corresponding `Add...()` method.
+- `public bool ContainsProject(Project project)` - checks whether the link was previously added by the corresponding `Add...()` method.
+- `public bool ContainsPackage(string name)` - checks whether the link was previously added by the corresponding `Add...()` method.
+- `public bool ContainsPackage(Project project)` - checks whether the link was previously added by the corresponding `Add...()` method.
 - `public void Compile()` - compiles the project. Separate compilation of projects added with `AddProject(...)` is not needed, as these dependencies are taken into account when compiling. "Physically" this is a wrapper for calling `dotnet build ...`.
 - `public string? GetLibraryFile(Project project)` - upon completion of `Compile()` returns the absolute path to the assembly whose project was previously added by calling `AddProject(Project project)`.
 - `public string? GetLibraryFile(string path)` - after `Compile()` returns the absolute path to the assembly whose project was previously added by calling `AddProject(string path)`, or to an assembly from any associated project by name (with or without extension).
