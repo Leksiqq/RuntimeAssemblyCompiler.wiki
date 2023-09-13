@@ -9,6 +9,7 @@
 - `public void AddProject(string path)` - добавляет ссылку на другой проект, не изменяемый во время исполнения. Параметр `path` указывает на файл `.csproj`.
 - `public void AddPackage(string name, string version, string? source = null)` - добавляет ссылку на NuGet-пакет с именем `name`, версией `version` и с возможным указанием источника `source`.
 - `public void AddPackage(Project project)` - добавляет ссылку на NuGet-пакет, создаваемый во время исполнения другим проектом `project`. К моменту вызова `Compile()` добавляемый пакет уже должен быть создан, то есть `project.Compile()` уже должен быть вызван.
+- `public void AddReference(string path)` - добавляет ссылку на библиотеку (.dll, .exe).
 - `public void AddContent(string path)` - добавляет ссылку на файл, копируемый при компиляции в выходную папку.
 **Важно:** при обращении к такому файлу нужно использовать абсолютный путь! Например:
 ````
@@ -49,6 +50,12 @@ Hello World!
 ...
 ````
 то есть `Path.Combine(Path.GetDirectoryName(Assembly.GetAssembly(typeof(Configure)).Location), "Hello.txt")`, а не `"Hello.txt"` 
+- `public bool ContainsReference(string path)` - проверяет была ли ссылка ранее добавлена соответствующим методом `Add...()`.
+- `public bool ContainsContent(string path)` - проверяет была ли ссылка ранее добавлена соответствующим методом `Add...()`.
+- `public bool ContainsProject(string path)` - проверяет была ли ссылка ранее добавлена соответствующим методом `Add...()`.
+- `public bool ContainsProject(Project project)` - проверяет была ли ссылка ранее добавлена соответствующим методом `Add...()`.
+- `public bool ContainsPackage(string name)` - проверяет была ли ссылка ранее добавлена соответствующим методом `Add...()`.
+- `public bool ContainsPackage(Project project)` - проверяет была ли ссылка ранее добавлена соответствующим методом `Add...()`.
 - `public void Define(string symbol)` - определяет символ для условной компиляции.
 - `public void Undef(string symbol)` - удаляет символ для условной компиляции.
 ````
