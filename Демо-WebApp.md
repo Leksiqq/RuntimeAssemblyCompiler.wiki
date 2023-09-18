@@ -18,4 +18,4 @@
 
 
 
-**Раньше:** ([OutputType](OutputType-ru)) **Начало:** ([Обзор](Обзор)) **Дальше:** ([Демо:UnitTesting](Демо-UnitTesting))
+**Раньше:** ([MissedTypeEventHandler](MissedTypeEventHandler-ru)) **Начало:** ([Обзор](Обзор)) **Дальше:** ([Демо:UnitTesting](Демо-UnitTesting))
