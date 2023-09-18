@@ -12,6 +12,8 @@ All classes are contained in the `Net.Leksi.RuntimeAssemblyCompiler` namespace.
 
 [MissedTypeEventArgs](MissedTypeEventArgs-en) - Event handler argument for [Project](Project-en).MissedType.
 
+[MissedTypeEventHandler](MissedTypeEventHandler-en) - Event handler for [Project](Project-en).MissedType.
+
 **Important:** the **.NET SDK** must be installed to work with the library!
 
 It is also proposed to familiarize yourself with the demonstration projects:
