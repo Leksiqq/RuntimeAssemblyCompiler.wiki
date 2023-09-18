@@ -6,4 +6,4 @@ Event handler argument [Project](Project-en).MissedType.
 - `public Project Project { get; }` - the project in which this error occurred.
 - `public Assembly? Assembly { get; set; }` is a property to which the subscriber can assign the corresponding assembly.
 
-**Previously:** ([OutputType](OutputType-en)) **Start:** ([Review](Review)) **Next:** ([MissedTypeEventHandler](MissedTypeEventHandler-en))
+**Previously:** ([OutputType](OutputType-en)) **Start:** ([Overview](Overview)) **Next:** ([MissedTypeEventHandler](MissedTypeEventHandler-en))
