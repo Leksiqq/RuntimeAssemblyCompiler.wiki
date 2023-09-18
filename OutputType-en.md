@@ -9,4 +9,4 @@ The elements correspond to variants of the project's `OutputType` property.
 - Exe - console application.
 - WinExe is a Windows application.
 
-**Before:** ([ProjectOptions](ProjectOptions-en)) **Start:** ([Overview](Overview)) **Next:** ([Demo:WebApp](Demo-WebApp))
+**Before:** ([ProjectOptions](ProjectOptions-en)) **Start:** ([Overview](Overview)) **Next:** ([MissedTypeEventArgs](MissedTypeEventArgs-en))
