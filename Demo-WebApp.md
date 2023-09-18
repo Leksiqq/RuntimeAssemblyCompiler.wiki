@@ -18,4 +18,4 @@ And the browser displays the result of the request:
 
 **Important**: Compile the Common project first!
 
-**Before:** ([OutputType](OutputType-en)) **Start:** ([Overview](Overview)) **Next:** ([Demo:UnitTesting](Demo-UnitTesting))
+**Before:** ([MissedTypeEventHandler](MissedTypeEventHandler-en)) **Start:** ([Overview](Overview)) **Next:** ([Demo:UnitTesting](Demo-UnitTesting))
