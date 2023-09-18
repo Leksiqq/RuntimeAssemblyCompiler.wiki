@@ -10,6 +10,8 @@ All classes are contained in the `Net.Leksi.RuntimeAssemblyCompiler` namespace.
 
 [OutputType](OutputType-en) - an enumeration whose elements correspond to the values of the property of the same name in the project file.
 
+[MissedTypeEventArgs](MissedTypeEventArgs-en) - Event handler argument for [Project](Project-en).MissedType.
+
 **Important:** the **.NET SDK** must be installed to work with the library!
 
 It is also proposed to familiarize yourself with the demonstration projects:
