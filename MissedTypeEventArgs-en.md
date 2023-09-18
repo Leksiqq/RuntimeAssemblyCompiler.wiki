@@ -1,5 +1,5 @@
 # Class MissedTypeEventArgs
-Event handler argument [Project](Project-en).MissedType.
+Event handler argument for [Project](Project-en).MissedType.
 ### Properties
 
 - `public string MissedTypeName { get; }` - the name of the type not found, as it appeared in the source file (usually without a namespace).
