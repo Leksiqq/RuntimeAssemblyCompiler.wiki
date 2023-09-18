@@ -3,7 +3,9 @@
 # Project class
 
 The main class that does all the work of configuring and compiling projects. Implements the `System.IDisposable` interface.
+### Events
 
+- `public event MissedTypeEventHandler? MissedType;` - occurs when a compilation error `CS0246` type not found occurs if the required library could not be found in the context. The delegate [MissedTypeEventHandler](MissedTypeEventHandler-ru) is called with an argument of type [MissedTypeEventArgs](MissedTypeEventArgs-ru) for the project in which the compilation error occurred, and then, if the library sought was not provided, for the root project.
 ### Methods
 
 - `public static Project Create(ProjectOptions options)` - creates an instance of the `Project` class with properties that are not changed in the future, the values of which are passed in the properties of the `options` parameter.
