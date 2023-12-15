@@ -1,7 +1,7 @@
 Приветствую на странице библиотеки **Net.Leksi.RuntimeAssemblyCompiler**!
 
 **v2 (текущая)**:
-[Обзор2](Обзор) ● [Project2](Project-ru) ● [ProjectOptions2](ProjectOptions-ru) ● [OutputType2](OutputType-ru) 
+[Обзор](Обзор2) ● [Project](Project2-ru) ● [ProjectOptions](ProjectOptions2-ru) ● [OutputType](OutputType2-ru) 
 ● [Демо:WebApp](Демо-WebApp) ● [Демо:UnitTesting](Демо-UnitTesting) 
 
 **v1**:
@@ -13,7 +13,7 @@
 Welcome to the **Net.Leksi.RuntimeAssemblyCompiler** library page!
 
 **v2 (latest)**:
-[Overview2](Overview) ● [Project2](Project-en) ● [ProjectOptions2](ProjectOptions-en) ● [OutputType2](OutputType-en) 
+[Overview](Overview2) ● [Project](Project2-en) ● [ProjectOptions](ProjectOptions2-en) ● [OutputType](OutputType2-en) 
 ● [Demo:WebApp](Demo-WebApp) ● [Demo:UnitTesting](Demo-UnitTesting)
 
 **v1**:
