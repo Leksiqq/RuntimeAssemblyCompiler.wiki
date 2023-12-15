@@ -74,6 +74,7 @@ public static class Configure
 ...
 ````
 - `public void Compile()` - compiles the project. Separate compilation of projects added with `AddProject(...)` is not needed, as these dependencies are taken into account when compiling. "Physically" this is a wrapper for calling `dotnet build ...`.
+- `public static Project Compile(string projectFile, , ProjectOptions? options = null)` - compiles an existing project. Returns an object of class `Project` with limited options for modification. "Physically" this is a wrapper for the `dotnet build ...` call.
 - `public void Dispose()` - implements the corresponding method of the `System.IDisposable` interface. Marks temporary folders ready for deletion, but the deletion itself occurs the next time, since assemblies are loaded and their files cannot be deleted.
 
 ### Properties
